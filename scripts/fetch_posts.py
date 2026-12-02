@@ -119,7 +119,13 @@ def download_thumbnail(post: dict, img_dir: Path) -> str | None:
     """
     Download the thumbnail for a post and return the relative path.
     For VIDEO posts use thumbnail_url; for IMAGE/CAROUSEL use media_url.
-    Returns None if download fails.
+
+    Re-downloads on every run so an edited cover on Instagram replaces the
+    old one. The file is only rewritten when the image bytes changed, so
+    unchanged covers don't create a git diff.
+
+    If the download fails, an existing saved copy is kept and used.
+    Returns None only if there is no image at all.
     """
     media_type = post.get("media_type", "")
     img_url = (
@@ -128,26 +134,29 @@ def download_thumbnail(post: dict, img_dir: Path) -> str | None:
         else post.get("media_url")  # IMAGE / CAROUSEL_ALBUM
     )
 
-    if not img_url:
-        return None
-
     dest = img_dir / f"{post['id']}.jpg"
+    rel  = f"images/{post['id']}.jpg"
 
-    # Skip if already downloaded
-    if dest.exists():
-        return f"images/{post['id']}.jpg"
+    if not img_url:
+        return rel if dest.exists() else None
 
     try:
-        r = requests.get(img_url, timeout=20, stream=True)
+        r = requests.get(img_url, timeout=20)
         r.raise_for_status()
-        with open(dest, "wb") as f:
-            for chunk in r.iter_content(chunk_size=8192):
-                f.write(chunk)
-        print(f"  ↓ Downloaded thumbnail for {post['id']}")
-        return f"images/{post['id']}.jpg"
+        new_bytes = r.content
+        if not new_bytes:
+            raise ValueError("empty image response")
     except Exception as e:
         print(f"  ✗ Failed to download thumbnail for {post['id']}: {e}")
-        return None
+        return rel if dest.exists() else None
+
+    if dest.exists() and dest.read_bytes() == new_bytes:
+        return rel  # unchanged
+
+    existed = dest.exists()
+    dest.write_bytes(new_bytes)
+    print(f"  {'↻ Updated' if existed else '↓ Downloaded'} thumbnail for {post['id']}")
+    return rel
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
