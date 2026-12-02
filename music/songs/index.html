@@ -55,6 +55,49 @@
       border-radius: 2px;
     }
 
+    /* ── Collapsible sections (<details>/<summary>) ── */
+    summary.songs-section-head {
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    summary.songs-section-head::-webkit-details-marker { display: none; }
+    summary.songs-section-head:focus-visible {
+      outline: 2px solid var(--pink);
+      outline-offset: 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    .section-chevron {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .section-chevron::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--pink);
+      border-bottom: 2px solid var(--pink);
+      transform: translateY(-2px) rotate(45deg);   /* points down = open */
+      transition: transform 0.25s ease;
+    }
+    summary.songs-section-head:hover .section-chevron {
+      background: var(--pink-pale);
+      border-color: var(--pink);
+    }
+    details.songs-section:not([open]) .section-chevron::before {
+      transform: translateX(-2px) rotate(-45deg);  /* points right = closed */
+    }
+    details.songs-section:not([open]) { margin-bottom: 28px; }
+    details.songs-section:not([open]) > summary.songs-section-head { margin-bottom: 0; }
+
     /* ── Card grid ── */
     .songs-grid {
       display: grid;
@@ -174,6 +217,82 @@
       flex-shrink: 0;
     }
 
+    /* ── YouTube grid (3 across, 16:9 covers) ── */
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .yt-grid .song-thumb,
+    .yt-grid .skel-img { aspect-ratio: 16 / 9; }
+
+    .yt-grid .song-thumb img { object-position: center; }
+
+    .yt-title {
+      font-family: 'Rubik', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ── Album groups inside the YouTube section ── */
+    .album-group + .album-group { margin-top: 36px; }
+
+    .album-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .album-kicker {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .album-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .album-count {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .album-pill {
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-pale);
+      color: var(--pink-deep);
+    }
+
+    /* Colors echo the album tags on the video thumbnails */
+    .album-reality .album-pill    { background: #dcefff; color: #2f5f86; }
+    .album-friendship .album-pill { background: #fff0f3; color: #c0476e; }
+    .album-reality .album-name    { color: #2f5f86; }
+    .album-friendship .album-name { color: #c0476e; }
+
+    .songs-section-sub a { color: var(--pink); text-decoration: none; font-weight: 400; }
+    .songs-section-sub a:hover { text-decoration: underline; }
+
     /* ── Skeleton loading ── */
     .skel {
       background: #fff;
@@ -239,6 +358,7 @@
     }
 
     @media (max-width: 820px) {
+      .yt-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .songs-wrap { padding: 40px 24px 64px; }
       .songs-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .songs-section-title { font-size: 28px; }
@@ -246,6 +366,8 @@
 
     @media (max-width: 480px) {
       .songs-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .yt-grid { grid-template-columns: 1fr; }
+      .songs-section-title { white-space: normal; }
     }
   </style>
 </head>
@@ -261,36 +383,55 @@
 
   <div class="songs-wrap">
 
-    <!-- ── ORIGINALS ── -->
-    <section class="songs-section">
-      <div class="songs-section-head">
+    <!-- ── YOUTUBE ORIGINALS ── -->
+    <details class="songs-section" open>
+      <summary class="songs-section-head">
         <div>
-          <div class="songs-section-title">Original Songs</div>
+          <div class="songs-section-title">Original Songs - YouTube</div>
+          <div class="songs-section-sub">Watch more on <a href="https://www.youtube.com/@SageSedivecmusic" target="_blank" rel="noopener noreferrer">Sage's YouTube channel</a></div>
+        </div>
+        <div class="songs-section-line"></div>
+        <span class="section-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="yt-grid" id="grid-youtube">
+        <div class="skel"><div class="skel-img"></div><div class="skel-info"><div class="skel-line"></div><div class="skel-line short"></div></div></div>
+        <div class="skel"><div class="skel-img"></div><div class="skel-info"><div class="skel-line"></div><div class="skel-line short"></div></div></div>
+        <div class="skel"><div class="skel-img"></div><div class="skel-info"><div class="skel-line"></div><div class="skel-line short"></div></div></div>
+      </div>
+    </details>
+
+    <!-- ── COVERS (Instagram) ── -->
+    <details class="songs-section" open>
+      <summary class="songs-section-head">
+        <div>
+          <div class="songs-section-title">Cover Songs - Instagram</div>
+          <div class="songs-section-sub">Sage's favorite songs to play</div>
+        </div>
+        <div class="songs-section-line"></div>
+        <span class="section-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="songs-grid" id="grid-covers">
+        <div class="skel"><div class="skel-img"></div><div class="skel-info"><div class="skel-line"></div><div class="skel-line short"></div></div></div>
+      </div>
+    </details>
+
+    <!-- ── ORIGINALS (Instagram) ── -->
+    <details class="songs-section">
+      <summary class="songs-section-head">
+        <div>
+          <div class="songs-section-title">Original Songs - Instagram</div>
           <div class="songs-section-sub">Written &amp; performed by Sage</div>
         </div>
         <div class="songs-section-line"></div>
-      </div>
+        <span class="section-chevron" aria-hidden="true"></span>
+      </summary>
       <div class="songs-grid" id="grid-originals">
         <!-- Skeleton -->
         <div class="skel"><div class="skel-img"></div><div class="skel-info"><div class="skel-line"></div><div class="skel-line short"></div></div></div>
         <div class="skel"><div class="skel-img"></div><div class="skel-info"><div class="skel-line"></div><div class="skel-line short"></div></div></div>
         <div class="skel"><div class="skel-img"></div><div class="skel-info"><div class="skel-line"></div><div class="skel-line short"></div></div></div>
       </div>
-    </section>
-
-    <!-- ── COVERS ── -->
-    <section class="songs-section">
-      <div class="songs-section-head">
-        <div>
-          <div class="songs-section-title">Cover Songs</div>
-          <div class="songs-section-sub">Sage's favorite songs to play</div>
-        </div>
-        <div class="songs-section-line"></div>
-      </div>
-      <div class="songs-grid" id="grid-covers">
-        <div class="skel"><div class="skel-img"></div><div class="skel-info"><div class="skel-line"></div><div class="skel-line short"></div></div></div>
-      </div>
-    </section>
+    </details>
 
     <p class="songs-updated" id="songs-updated"></p>
 
@@ -342,6 +483,99 @@
           </div>
         </div>`;
       return a;
+    }
+
+    /* ── YouTube ── */
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function buildYouTubeCard(video, idx) {
+      const a = document.createElement('a');
+      a.className = 'song-card';
+      a.href      = video.url;
+      a.target    = '_blank';
+      a.rel       = 'noopener noreferrer';
+      a.style.transitionDelay = (idx * 0.06) + 's';
+      a.setAttribute('aria-label', 'Watch ' + video.title + ' on YouTube');
+
+      const title = escapeHtml(video.title);
+      a.innerHTML = `
+        <div class="song-thumb">
+          <img src="${video.thumbnail}" alt="${title}" loading="lazy"
+               onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${video.id}/hqdefault.jpg'">
+          <div class="song-overlay">
+            <div class="play-ring">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="overlay-label">Watch on YouTube</span>
+          </div>
+        </div>
+        <div class="song-info">
+          <div class="yt-title">${title}</div>
+          <div class="song-date">
+            ${video.album ? `<span class="album-pill">${escapeHtml(video.album)}</span><span class="meta-dot"></span>` : ''}
+            ${fmtDate(video.published)}
+          </div>
+        </div>`;
+      return a;
+    }
+
+    const ALBUM_ORDER = ['Reality', 'Friendship'];
+
+    function buildAlbumGroup(name, videos, startIdx) {
+      const group = document.createElement('div');
+      group.className = 'album-group' + (name ? ' album-' + name.toLowerCase() : '');
+      const count = videos.length + (videos.length === 1 ? ' song' : ' songs');
+      group.innerHTML = name
+        ? `<div class="album-head">
+             <span class="album-kicker">Album</span>
+             <span class="album-name">${escapeHtml(name)}</span>
+             <span class="album-count">· ${count}</span>
+           </div>`
+        : `<div class="album-head">
+             <span class="album-name">More Originals</span>
+             <span class="album-count">· ${count}</span>
+           </div>`;
+      const grid = document.createElement('div');
+      grid.className = 'yt-grid';
+      videos.forEach((v, i) => grid.appendChild(buildYouTubeCard(v, startIdx + i)));
+      group.appendChild(grid);
+      return group;
+    }
+
+    async function loadYouTube() {
+      const grid = document.getElementById('grid-youtube');
+      try {
+        const res = await fetch('youtube.json?' + Date.now());
+        if (!res.ok) throw new Error('Failed to load videos');
+        const videos = await res.json();
+        if (!videos.length) throw new Error('No videos');
+
+        /* Group by album: known albums first (in order), then any others, then un-tagged */
+        const names = [...ALBUM_ORDER,
+          ...new Set(videos.map(v => v.album).filter(a => a && !ALBUM_ORDER.includes(a)))];
+        const groups = names.map(n => [n, videos.filter(v => v.album === n)]);
+        groups.push([null, videos.filter(v => !v.album)]);
+
+        grid.innerHTML = '';
+        grid.className = '';
+        let idx = 0;
+        groups.forEach(([name, vids]) => {
+          if (!vids.length) return;
+          grid.appendChild(buildAlbumGroup(name, vids, idx));
+          idx += vids.length;
+        });
+        requestAnimationFrame(() =>
+          grid.querySelectorAll('.song-card').forEach(c => c.classList.add('in')));
+      } catch (err) {
+        grid.innerHTML = `
+          <div class="songs-empty">
+            <div class="songs-empty-icon">🎬</div>
+            <p>Videos coming soon…</p>
+          </div>`;
+      }
     }
 
     /* ── Load feed ── */
@@ -421,6 +655,7 @@
       observer.observe(el);
     });
 
+    loadYouTube();
     loadFeed();
   </script>
 

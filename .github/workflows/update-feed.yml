@@ -25,6 +25,10 @@ jobs:
       - name: Install dependencies
         run: pip install requests
 
+      # YouTube runs first and doesn't depend on the Instagram token
+      - name: Fetch YouTube videos
+        run: python scripts/fetch_youtube.py
+
       - name: Fetch Instagram posts
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
@@ -34,6 +38,6 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add music/songs/posts.json music/songs/images/
-          git diff --cached --quiet || git commit -m "chore: update Instagram feed [skip ci]"
+          git add music/songs/posts.json music/songs/youtube.json music/songs/images/
+          git diff --cached --quiet || git commit -m "chore: update Instagram + YouTube feeds [skip ci]"
           git push
