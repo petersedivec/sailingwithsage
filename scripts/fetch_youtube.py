@@ -13,6 +13,8 @@ Note: YouTube's RSS feed returns the 15 most recent uploads.
 
 import json
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -61,10 +63,32 @@ NS = {
 }
 
 
-def main() -> None:
+RETRY_DELAYS = (10, 30, 60)  # seconds to wait before each retry
+
+
+def fetch_feed() -> bytes:
+    """Fetch the RSS feed, retrying on YouTube's frequent 5xx / network errors."""
     req = urllib.request.Request(FEED_URL, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        root = ET.fromstring(r.read())
+    for attempt, delay in enumerate((0, *RETRY_DELAYS), start=1):
+        if delay:
+            print(f"  Retrying in {delay}s...")
+            time.sleep(delay)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt > len(RETRY_DELAYS):
+                raise
+            print(f"  ✗ Attempt {attempt}: HTTP {e.code} {e.reason}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt > len(RETRY_DELAYS):
+                raise
+            print(f"  ✗ Attempt {attempt}: {e}")
+    raise RuntimeError("unreachable")
+
+
+def main() -> None:
+    root = ET.fromstring(fetch_feed())
 
     fetched_at = datetime.now(timezone.utc).isoformat()
     videos = []
