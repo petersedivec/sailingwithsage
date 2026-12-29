@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>2027-house-band-rehersals-bend</title>
+<meta name="theme-color" content="#FDF7FA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rehearsal">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--pink:#FF69B4;--deep:#b02f77;--light:#FFB3D9;--pale:#fff0f7;--bg:#FDF7FA;--dark:#1a1a1a;--muted:#666;--line:#ead3df}
+body{font:17px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--dark);background:var(--bg);min-height:100dvh}
+#app{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 24px)}
+#app.has-bar{padding-bottom:calc(env(safe-area-inset-bottom) + 112px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:8px;color:var(--muted);font-size:15px}
+h1{font-size:28px;line-height:1.15;margin-bottom:6px}
+h2{font-size:19px;margin:28px 0 4px}
+.sub{color:var(--muted);font-size:15px}
+.field{margin-top:22px}
+.label{display:block;font-weight:600;margin-bottom:8px}
+.label small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23b02f77' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid var(--light);outline-offset:1px}
+.bad input,.bad select{border-color:#c62828}
+.err{color:#b71c1c;font-size:15px;margin-top:6px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+.btn{display:block;width:100%;min-height:56px;border-radius:14px;font-weight:650;padding:12px;background:var(--deep);color:#fff}
+.btn.alt{background:#fff;color:var(--deep);border:1.5px solid var(--deep)}
+.btn+.btn{margin-top:12px}
+.link{color:var(--deep);font-weight:600;min-height:44px;padding:0 4px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 18px calc(env(safe-area-inset-bottom) + 12px)}
+.bar>div{max-width:444px;margin:0 auto;display:flex;gap:10px}
+.bar .btn{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:0 16px;border-radius:23px;border:1.5px solid var(--line);background:#fff}
+.on.chip,.on.num{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:600}
+.add{display:flex;gap:8px;margin-top:10px}
+.add button{flex:0 0 72px;border-radius:12px;border:1.5px solid var(--deep);color:var(--deep);font-weight:600;background:#fff}
+.nums{display:flex;gap:6px}
+.num{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+.guide{margin-top:8px;font-size:15px;color:var(--muted);min-height:21px}
+.faces{display:flex;justify-content:space-between}
+.face{width:60px;padding:4px 0;font-size:14px;color:var(--muted)}
+.face svg{display:block;width:48px;height:48px;margin:0 auto 2px}
+.face.on{color:var(--dark);font-weight:700}
+.face.on svg{transform:scale(1.14)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px}
+.yn{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.yn>span{flex:1}
+.yn .nums{flex:0 0 auto}.yn .num{flex:0 0 50px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:17px;margin-bottom:4px}
+.happy{display:flex;gap:4px;align-items:center}
+.happy i{position:relative;display:block;flex:0 0 auto}
+.happy svg{display:block;width:100%;height:100%}
+.happy i>span{position:absolute;inset:0 auto 0 0;overflow:hidden}
+.pie{display:flex;align-items:center;gap:18px}
+.pie>svg{flex:0 0 132px;width:132px;height:132px}
+.pie ul{list-style:none;flex:1;min-width:0}
+.pie li{display:flex;gap:9px;padding:5px 0;line-height:1.3}
+.pie li i{flex:0 0 13px;height:13px;border-radius:4px;margin-top:4px}
+.stats b{display:block;font-size:25px;line-height:1.2}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// ───────── Lists. Once a Google Sheet is connected, its "Lists" tab replaces these.
+const DEFAULT_LISTS = {
+  songs: [
+    'All The Small Things – blink-182', 'Any Way You Want It – Journey', 'Call Me – Blondie',
+    "Can't Stop – Red Hot Chili Peppers", 'Cherub Rock – The Smashing Pumpkins', 'Dani California – Red Hot Chili Peppers',
+    'Decode – Paramore', 'Even Flow – Pearl Jam', 'Fell In Love With a Girl – The White Stripes',
+    'Hit Me With Your Best Shot – Pat Benatar', 'House Of The Rising Sun – The Animals',
+    'I Hate Myself for Loving You – Joan Jett & the Blackhearts', 'Jolene – Dolly Parton',
+    'Killing In The Name – Rage Against The Machine', 'Mr. Brightside – The Killers', 'Rolling in the Deep – Adele',
+    "Say It Ain't So – Weezer", 'Schism – TOOL', 'Seether – Veruca Salt', 'Smells Like Teen Spirit – Nirvana',
+    'Still into You – Paramore', "Sweet Child O' Mine – Guns N' Roses", "The Kids Aren't Alright – The Offspring",
+    'The Middle – Jimmy Eat World', 'Tom Sawyer – Rush', 'Violet – Hole', 'War Pigs – Black Sabbath',
+    "What's Up? – 4 Non Blondes", 'When I Come Around – Green Day', 'Where Is My Mind? – Pixies', 'Zombie – The Cranberries'
+  ],
+  leaders: [],
+  rooms: [],
+  vocals: ['Sage', 'Viv', 'Lola', 'Other']
+};
+const PASSWORD = 'Sage27!'; // keeps casual visitors out; anyone reading this code can see it
+const NOT_LISTED = '__other__';
+
+// ───────── Questions (from the House Band rehearsal tracker)
+const GUIDE = {
+  prep: { 1:'I did not practice the assigned material.', 2:'I practiced a little but was unfamiliar with significant portions.', 3:'I knew most of the material but still needed lyrics, cues or assistance.', 4:'I knew all assigned material, with a few areas needing refinement.', 5:'I arrived rehearsal-ready, knowing my lyrics, melodies, harmonies and entrances.', 'N/A':'No specific material was assigned or expected.' },
+  effort: { 1:'I was disengaged and made little effort.', 2:'I was frequently distracted or needed reminders to engage.', 3:'I participated but was not consistently focused.', 4:'I was focused, engaged and responsive to direction most of the time.', 5:'I gave my best effort, stayed attentive and actively applied feedback whenever possible.', 'N/A':'There was no opportunity to assess my engagement.' },
+  learned: { 1:'I did not learn anything new or refine an existing skill.', 2:'I gained a small amount of insight or useful practice.', 3:'I learned or improved something meaningful.', 4:'I developed multiple skills or made significant progress on one.', 5:'Rehearsal was exceptionally valuable to my musical development.', 'N/A':'Not observed.' }
+};
+const END_RATINGS = [
+  ['effort','My rehearsal effort / engagement'], ['learned','How much I learned'], ['growth','Musical growth'],
+  ['participation','Meaningful participation'], ['clarity','Clarity of expectations'], ['usefulFeedback','Specific / useful feedback'],
+  ['applyFeedback','Opportunity to apply feedback'], ['focus','Rehearsal focus / productivity'],
+  ['respect','Respectful behavior / belonging'], ['enjoyment','Enjoyment']
+];
+const YN = ['Yes','No'], YNA = ['Yes','No','N/A'];
+const GOALS = [
+  ['goalWork','Did I have an opportunity to work on my agreed musical goals?',YNA],
+  ['goalFeedback','Did I receive specific feedback related to my goals?',YNA],
+  ['goalApply','Was I given an opportunity to apply that feedback?',YNA]
+];
+const BEHAVIOR = [
+  ['feedbackReceived','Feedback received?',YN], ['progressAck','Progress acknowledged?',YNA], ['unkind','Unkind behavior?',YN]
+];
+const NEXT = [
+  ['homework','Was homework for the following week communicated?',YN],
+  ['knowPrep','Do I know what I need to prepare for next week?',YN]
+];
+
+// ───────── State: everything is saved on the phone after every tap
+const KEY = 'rehearsalTracker.v1';
+let db = { sessions: [], activeId: null, lists: {}, added: { leaders:[], rooms:[] }, sheet: { url:'', pass:'' } };
+try { db = Object.assign(db, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+let page = 'home', viewing = null, error = '', syncMsg = '';
+
+db.sessions.forEach(s => { if (s.view === 'feedback') s.view = 'song'; }); // screen from an earlier version
+
+const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+const active = () => db.sessions.find(s => s.id === db.activeId);
+const list = k => (db.lists[k] && db.lists[k].length) ? db.lists[k] : DEFAULT_LISTS[k];
+const touch = s => { s.rev = (s.rev || 0) + 1; save(); };
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const clock = t => new Date(t).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+const hm = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const ymd = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
+const niceDate = t => new Date(t).toLocaleDateString([], { weekday:'short', month:'short', day:'numeric' });
+const dur = ms => { const n = Math.round(ms / 1000), h = Math.floor(n / 3600), m = Math.floor(n / 60) % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(n % 60); };
+const mins = ms => Math.round(ms / 6000) / 10;
+const current = s => s.at == null ? s.current : s.songs[s.at]; // s.at = a finished song being edited
+const length = x => x.endedAt - x.startedAt;
+const sings = (c, name) => c.vocals === name || c.harmony === name;
+const songName = c => c.song === NOT_LISTED ? (c.otherSong || '').trim() : c.song;
+
+const lastEnd = s => s.songs.length ? s.songs[s.songs.length-1].endedAt : s.startedAt;
+function transitionBefore(s, i) {
+  return Math.max(0, s.songs[i].startedAt - (i ? s.songs[i-1].endedAt : s.startedAt));
+}
+// Practice = songs being played. Transition = all the rest of the rehearsal.
+function stats(s) {
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const total = (s.endedAt || Date.now()) - s.startedAt, practice = sum(s.songs.map(length));
+  const rated = s.songs.map(x => x.rating).filter(Boolean);
+  const names = [...new Set([...list('vocals'), ...s.songs.flatMap(x => [x.vocals, x.harmony]).filter(Boolean)])];
+  return {
+    total, practice, transition: Math.max(0, total - practice),
+    rating: rated.length ? Math.round(sum(rated) / rated.length * 10) / 10 : null,
+    singers: names.map((name, i) => {
+      const mine = s.songs.filter(x => x.vocals === name);
+      const backing = s.songs.filter(x => x.harmony === name);
+      return { name, color: SINGER_COLORS[i] || '#8a8a8a', songs: mine.length, ms: sum(mine.map(length)), harmony: backing.length, harmonyMs: sum(backing.map(length)) };
+    })
+  };
+}
+
+// ───────── Pieces
+const SINGER_COLORS = ['#c83a88', '#2a78d6', '#eda100', '#1baf7a']; // by position in the vocals list
+const FACE = ['', ['#e57373',-7], ['#ffb074',-3.5], ['#ffd95e',0], ['#c3dc6b',4], ['#7ccb7f',8]];
+function face(n, on) {
+  const [color, curve] = FACE[n], ink = on ? '#1a1a1a' : '#777';
+  const y = 31 - curve / 4;
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="${on ? color : '#fff'}" stroke="${on ? '#1a1a1a' : color}" stroke-width="${on ? 2 : 3}"/><circle cx="17" cy="19" r="2.4" fill="${ink}"/><circle cx="31" cy="19" r="2.4" fill="${ink}"/><path d="M15 ${y} Q24 ${y + curve * 1.4} 33 ${y}" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+}
+const faces = (key, label, val) => `<div class="field"><span class="label">${label}</span><div class="faces">${[1,2,3,4,5].map(n =>
+  `<button class="face ${val===n?'on':''}" data-do="face" data-k="${key}" data-v="${n}" aria-pressed="${val===n}" aria-label="${label} ${n} out of 5">${face(n, val===n)}${n}</button>`).join('')}</div></div>`;
+// 3.5 shows three and a half happy faces
+const happy = (score, size) => `<div class="happy" role="img" aria-label="${score} out of 5">${[0,1,2,3,4].map(i =>
+  `<i style="width:${size}px;height:${size}px">${face(5, false).replace(/#7ccb7f|#777/g, '#d5ccd1')}<span style="width:${Math.max(0, Math.min(1, score - i)) * 100}%"><b style="display:block;width:${size}px;height:${size}px">${face(5, true)}</b></span></i>`).join('')}</div>`;
+function pie(singers) {
+  const sang = singers.filter(x => x.songs), total = sang.reduce((a, x) => a + x.ms, 0);
+  if (!total) return '';
+  let angle = 0;
+  const at = a => `${(50 + 48 * Math.sin(a)).toFixed(2)} ${(50 - 48 * Math.cos(a)).toFixed(2)}`;
+  const slices = sang.map(x => {
+    const share = x.ms / total, from = angle, tip = `<title>${esc(x.name)}: ${dur(x.ms)}</title>`;
+    angle += share * 2 * Math.PI;
+    return share > .9999 ? `<circle cx="50" cy="50" r="48" fill="${x.color}">${tip}</circle>`
+      : `<path d="M50 50L${at(from)}A48 48 0 ${share > .5 ? 1 : 0} 1 ${at(angle)}Z" fill="${x.color}" stroke="#fff" stroke-width="1.5">${tip}</path>`;
+  }).join('');
+  return `<h2>Song time by lead singer</h2><div class="card pie" style="margin-top:10px"><svg viewBox="0 0 100 100" role="img" aria-label="Pie chart of song time by lead singer. Values are listed beside it.">${slices}</svg>
+    <ul>${singers.filter(x => x.songs || x.harmony || x.name !== 'Other').map(x => `<li><i style="background:${x.color}"></i><span><strong>${esc(x.name)}</strong> ${Math.round(x.ms / total * 100)}%<br><span class="sub">${x.songs} song${x.songs===1?'':'s'} · ${dur(x.ms)}${x.harmony ? `<br>+ ${x.harmony} harmony · ${dur(x.harmonyMs)}` : ''}</span></span></li>`).join('')}</ul></div>`;
+}
+const options = (key, opts, val, label) => `<div class="nums">${opts.map(o =>
+  `<button class="num ${val===o?'on':''}" data-do="pick" data-k="${key}" data-v="${o}" aria-pressed="${val===o}" aria-label="${esc(label)} ${o}">${o}</button>`).join('')}</div>`;
+const rating = (key, label, val) => `<div class="field"><span class="label">${label}</span>${options(key, [1,2,3,4,5,'N/A'], val, label)}${GUIDE[key] ? `<div class="guide">${val ? esc(GUIDE[key][val]) : '1 = very low, 5 = excellent. Tap to see what each means.'}</div>` : ''}</div>`;
+const yesNo = ([key, label, opts], a) => `<div class="yn"><span>${label}</span>${options(key, opts, a[key], label)}</div>`;
+const text = (key, label, val, hint='') => `<div class="field"><label class="label" for="${key}">${label}</label><textarea id="${key}" data-in="${key}" placeholder="${hint}">${esc(val)}</textarea></div>`;
+const checks = (key, label, chosen) => {
+  const all = [...new Set([...list(key), ...chosen])];
+  return `<div class="field"><span class="label">${label}</span><div class="chips">${all.map(n =>
+    `<button class="chip ${chosen.includes(n)?'on':''}" data-do="check" data-k="${key}" data-v="${esc(n)}" aria-pressed="${chosen.includes(n)}">${chosen.includes(n)?'✓ ':''}${esc(n)}</button>`).join('')}</div>
+    <div class="add"><input id="add-${key}" placeholder="Add ${key === 'leaders' ? 'a leader' : 'a room'}" aria-label="Add ${key}"><button data-do="add" data-k="${key}">Add</button></div></div>`;
+};
+const bar = html => `<div class="bar"><div>${html}</div></div>`;
+const btn = (act, label, alt) => `<button class="btn ${alt?'alt':''}" data-do="${act}">${label}</button>`;
+const syncState = s => !db.sheet.url ? 'On this phone' : s.syncedRev === s.rev ? 'In Sheet ✓' : 'Waiting to sync';
+
+// ───────── Screens
+const screens = {
+  gate() {
+    return `<h1 style="margin-top:52px">Rehearsal Tracker</h1><div class="field ${error==='pin'?'bad':''}"><label class="label" for="pin">Password</label>
+      <input id="pin" type="password" autocapitalize="off" autocomplete="off" maxlength="${PASSWORD.length}">${error==='pin' ? '<p class="err">Wrong password. Try again.</p>' : ''}</div>`;
+  },
+  home() {
+    const s = active(), past = db.sessions.filter(x => x.done).slice().reverse();
+    return `<header><span>House Band</span><button class="link" data-do="settings">Settings</button></header>
+      <h1>Rehearsal Tracker</h1>
+      <div class="card">${s ? `<p style="margin-bottom:14px">Rehearsal in progress since ${clock(s.startedAt)}.</p>${btn('resume','Resume rehearsal')}` : btn('start','Start rehearsal')}</div>
+      ${past.length ? `<h2>Past rehearsals</h2>${past.map(x => `<button class="row" data-do="open" data-v="${x.id}"><span>${niceDate(x.startedAt)}<br><span class="sub">${x.songs.length} song${x.songs.length===1?'':'s'}</span></span><span class="sub">${syncState(x)}</span></button>`).join('')}` : ''}`;
+  },
+  setup(s) {
+    return `<header><span>Started ${clock(s.startedAt)}</span><button class="link" data-do="cancel">Cancel</button></header>
+      <h1>Before you start</h1>
+      ${checks('leaders','Rehearsal leaders',s.leaders)}
+      ${checks('rooms','Rooms',s.rooms)}
+      ${rating('prep','How well did I prepare?',s.a.prep)}
+      <div class="field"><label class="label" for="assigned">Songs assigned to me</label><input id="assigned" data-in="assigned" type="number" inputmode="numeric" min="0" value="${esc(s.a.assigned)}"></div>
+      <div class="field">${yesNo(['agenda','Was the agenda communicated beforehand?',YN],s.a)}</div>
+      ${bar(btn('toSong', s.endedAt ? 'Back to wrap-up' : s.songs.length || s.current.startedAt ? `Back to song ${s.songs.length + 1}` : 'Go to first song'))}`;
+  },
+  song(s) {
+    const c = current(s), editing = s.at != null, bad = k => error === k ? 'bad' : '';
+    return `<header>${btn_back('Back')}${editing ? '<span>Editing</span>' : '<button class="link" data-do="endRehearsal">End rehearsal</button>'}</header>
+      <h1>Song ${(editing ? s.at : s.songs.length) + 1}</h1><p class="clock" id="clock">${clockText(s)}</p>
+      <div class="field ${bad('vocals')}"><label class="label" for="vocals">Vocals</label>
+        <select id="vocals" data-in="vocals"><option value="">Who's singing?</option>${list('vocals').map(x => `<option ${c.vocals===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+        ${error==='vocals' ? '<p class="err">Choose who sang.</p>' : ''}</div>
+      <div class="field"><label class="label" for="harmony">Harmony <small>(optional)</small></label>
+        <select id="harmony" data-in="harmony"><option value="">No harmony singer</option>${list('vocals').filter(x => x === 'Other' || x !== c.vocals).map(x => `<option ${c.harmony===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+      <div class="field ${bad('song')}"><label class="label" for="song">Song${c.startedAt ? '' : ' <small>(picking one starts the timer)</small>'}</label>
+        <select id="song" data-in="song"><option value="">Choose a song…</option><option value="${NOT_LISTED}" ${c.song===NOT_LISTED?'selected':''}>Not on the list…</option>${list('songs').map(x => `<option ${c.song===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+        ${c.song === NOT_LISTED ? `<input style="margin-top:10px" id="otherSong" data-in="otherSong" placeholder="Type the song name" aria-label="Song name" value="${esc(c.otherSong)}">` : ''}
+        ${error==='song' ? '<p class="err">Choose or type the song first.</p>' : ''}</div>
+      ${sings(c, 'Sage') ? faces('rating', "How'd I do?", c.rating) : ''}
+      ${text('note','Note <small>(optional)</small>',c.note)}
+      ${bar(editing ? btn('doneEdit', s.endedAt ? 'Save, back to wrap-up' : `Save, back to song ${s.songs.length + 1}`)
+        : btn('startSong', c.startedAt ? 'Restart song' : 'Start song', 1) + btn('nextSong','Next song'))}`;
+  },
+  end1(s) {
+    return `<header>${btn_back('Back')}<span>1 of 3</span></header><h1>How was rehearsal?</h1><p class="sub">1 = very low, 5 = excellent, N/A = not observed</p><button class="link" style="padding:0" data-do="moreSongs">Not finished? Log another song</button>
+      ${END_RATINGS.map(([k,l]) => rating(k,l,s.a[k])).join('')}${bar(btn('next','Next'))}`;
+  },
+  end2(s) {
+    return `<header>${btn_back('Back')}<span>2 of 3</span></header><h1>Goals and feedback</h1>
+      ${[...GOALS,...BEHAVIOR].map(q => yesNo(q,s.a)).join('')}
+      ${text('incident','Specific feedback or incident',s.a.incident,'Who, what, when. Facts, not assumptions.')}${bar(btn('next','Next'))}`;
+  },
+  end3(s) {
+    return `<header>${btn_back('Back')}<span>3 of 3</span></header><h1>Wrap up</h1>
+      ${text('win','One win / something I learned',s.a.win)}
+      ${text('improve','What I need to prepare or improve for next time',s.a.improve)}
+      <div class="field">${NEXT.map(q => yesNo(q,s.a)).join('')}</div>
+      <div class="field"><label class="label" for="waiting">Other waiting, in minutes <small>(optional)</small></label><input id="waiting" data-in="waiting" type="number" inputmode="numeric" min="0" value="${esc(s.a.waiting)}"></div>
+      ${bar(btn('finish','Save rehearsal'))}`;
+  },
+  summary() {
+    const s = db.sessions.find(x => x.id === viewing), t = stats(s);
+    const stat = (v,l) => `<div><b>${v}</b><span class="sub">${l}</span></div>`;
+    return `<header><button class="link" data-do="home">‹ Home</button><span>${syncState(s)}</span></header>
+      <h1>${niceDate(s.startedAt)}</h1><p class="sub">${clock(s.startedAt)} to ${clock(s.endedAt)}</p>
+      <div class="card stats">${stat(dur(t.practice),'Practice time')}${stat(dur(t.transition),'Transition time')}</div>
+      ${t.rating ? `<div class="card"><p class="label">How Sage felt</p><div style="display:flex;align-items:center;gap:14px">${happy(t.rating,42)}<b style="font-size:25px">${t.rating}</b></div></div>` : ''}
+      <h2>Songs</h2>${s.songs.map((x,i) => `<div class="row"><span>${i+1}. ${esc(songName(x))}<br><span class="sub">${esc([x.vocals + (x.harmony ? ` + ${x.harmony} (harmony)` : ''),x.note].filter(Boolean).join(' · '))}</span>${x.rating ? `<span style="display:block;margin-top:6px">${happy(x.rating,24)}</span>` : ''}</span><span class="sub">${dur(length(x))}</span></div>`).join('') || '<p class="sub">No songs logged.</p>'}
+      ${pie(t.singers)}
+      ${active() ? '' : '<p style="margin-top:20px"><button class="link" style="padding:0" data-do="reopen">Edit this rehearsal</button></p>'}`;
+  },
+  settings() {
+    return `<header><button class="link" data-do="home">‹ Home</button></header><h1>Google Sheet</h1><p class="sub">Set up once. Until then, rehearsals are kept only on this phone.</p>
+      <div class="field"><label class="label" for="url">Web app link</label><input id="url" type="url" autocapitalize="off" autocorrect="off" placeholder="https://script.google.com/…/exec" value="${esc(db.sheet.url)}"></div>
+      <div class="field"><label class="label" for="pass">Passcode</label><input id="pass" type="password" autocomplete="off" value="${esc(db.sheet.pass)}"></div>
+      <div class="field">${btn('saveSheet','Save and test')}<p class="guide" role="status">${esc(syncMsg)}</p></div>`;
+  }
+};
+const btn_back = label => `<button class="link" data-do="back">‹ ${label}</button>`;
+
+function clockText(s) {
+  const c = current(s);
+  if (s.at != null) return `Song time ${dur(length(c))} (editing won't change it)`;
+  return c.startedAt ? `Song time ${dur(Date.now() - c.startedAt)}` : `Transition time ${dur(Date.now() - lastEnd(s))}`;
+}
+setInterval(() => { const el = document.getElementById('clock'), s = active(); if (el && s) el.textContent = clockText(s); }, 1000);
+
+let lastScreen = '';
+function render() {
+  const s = active(), name = !db.unlocked ? 'gate' : page === 'session' && s ? s.view : page === 'session' ? 'home' : page;
+  const app = document.getElementById('app');
+  app.innerHTML = screens[name](s);
+  app.classList.toggle('has-bar', !!app.querySelector('.bar'));
+  const at = name + (s ? s.songs.length + '/' + s.at : '');
+  if (at !== lastScreen) scrollTo(0, 0);
+  lastScreen = at;
+}
+
+// ───────── Actions
+function songReady(s) {
+  const c = current(s);
+  error = !c.vocals ? 'vocals' : !songName(c) ? 'song' : '';
+  return !error;
+}
+function closeSong(s) {
+  s.songs.push(Object.assign({ id:newId() }, s.current, { endedAt:Date.now() }));
+  s.current = {};
+}
+const actions = {
+  home() { page = 'home'; },
+  settings() { page = 'settings'; syncMsg = ''; },
+  open(s, d) { viewing = d.v; page = 'summary'; },
+  resume() { page = 'session'; },
+  start() {
+    const n = { id:newId(), startedAt:Date.now(), endedAt:null, leaders:[], rooms:[], a:{}, songs:[], current:{}, view:'setup', done:false, rev:1 };
+    db.sessions.push(n); db.activeId = n.id; page = 'session';
+  },
+  cancel(s) {
+    if (!confirm('Cancel this rehearsal?')) return;
+    db.sessions = db.sessions.filter(x => x.id !== s.id); db.activeId = null; page = 'home';
+  },
+  check(s, d) { const a = s[d.k], i = a.indexOf(d.v); i < 0 ? a.push(d.v) : a.splice(i, 1); },
+  add(s, d) {
+    const v = document.getElementById('add-' + d.k).value.trim();
+    if (!v) return;
+    if (!list(d.k).includes(v)) { db.lists[d.k] = [...list(d.k), v]; db.added[d.k].push(v); }
+    if (!s[d.k].includes(v)) s[d.k].push(v);
+  },
+  pick(s, d) { const v = /^\d$/.test(d.v) ? +d.v : d.v; s.a[d.k] = s.a[d.k] === v ? undefined : v; },
+  face(s, d) { const c = current(s); c[d.k] = c[d.k] === +d.v ? undefined : +d.v; },
+  toSong(s) { s.at = null; s.view = s.endedAt ? 'end1' : 'song'; sync(); },
+  startSong(s) { s.current.startedAt = Date.now(); },
+  nextSong(s) { if (songReady(s)) { closeSong(s); sync(); } },
+  endRehearsal(s) {
+    const c = s.current;
+    if (songName(c)) { if (!songReady(s)) return; closeSong(s); }
+    else if ((c.startedAt || c.note) && !confirm('No song is chosen, so this one will not be saved. End rehearsal anyway?')) return;
+    s.current = {}; s.endedAt = Date.now(); s.view = 'end1'; sync();
+  },
+  // Going back only edits answers. Finished songs and a finished rehearsal keep their times.
+  back(s) {
+    if (s.view === 'end3' || s.view === 'end2') { s.view = s.view === 'end3' ? 'end2' : 'end1'; return; }
+    if (s.view === 'song' && s.at != null && !songReady(s)) return;
+    const to = (s.view === 'song' && s.at != null ? s.at : s.songs.length) - 1;
+    s.at = to < 0 ? null : to;
+    s.view = to < 0 ? 'setup' : 'song';
+  },
+  doneEdit(s) { if (songReady(s)) actions.toSong(s); },
+  moreSongs(s) { s.endedAt = null; actions.toSong(s); },
+  reopen() {
+    const s = db.sessions.find(x => x.id === viewing);
+    s.done = false; s.at = null; s.view = 'end3'; db.activeId = s.id; page = 'session';
+  },
+  next(s) { s.view = s.view === 'end1' ? 'end2' : 'end3'; },
+  finish(s) { s.done = true; db.activeId = null; viewing = s.id; page = 'summary'; sync(); },
+  async saveSheet() {
+    db.sheet = { url:document.getElementById('url').value.trim(), pass:document.getElementById('pass').value };
+    save();
+    if (!db.sheet.url) { syncMsg = 'Saved. No Sheet connected.'; return; }
+    syncMsg = 'Testing…'; render();
+    try { await post({}); syncMsg = 'Connected.'; sync(); } catch (e) { syncMsg = 'Not connected: ' + e.message; }
+  }
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-do]');
+  if (!b) return;
+  const s = active();
+  error = '';
+  await actions[b.dataset.do](s, b.dataset);
+  if (s && page !== 'home' && page !== 'settings') touch(s); else save();
+  render();
+});
+const SONG_INPUTS = ['song','otherSong','vocals','harmony','note'];
+document.addEventListener('input', e => {
+  if (e.target.id === 'pin') {
+    const v = e.target.value;
+    if (v.length < PASSWORD.length) return;
+    db.unlocked = v === PASSWORD;
+    error = db.unlocked ? '' : 'pin';
+    save(); render();
+    if (error) document.getElementById('pin').focus();
+    return;
+  }
+  const k = e.target.dataset.in, s = active();
+  if (!k || !s) return;
+  if (SONG_INPUTS.includes(k)) {
+    const c = current(s);
+    c[k] = e.target.value;
+    if (k === 'song' && c.song && !c.startedAt) c.startedAt = Date.now();
+    if (c.harmony === c.vocals && c.vocals !== 'Other') c.harmony = '';
+    if (!sings(c, 'Sage')) delete c.rating;
+  } else s.a[k] = e.target.value;
+  touch(s);
+  if (e.target.tagName === 'SELECT') { error = ''; render(); }
+});
+
+// ───────── Google Sheet sync. Column names here become the Sheet's headings.
+function toRows(s) {
+  const t = stats(s), a = s.a, ended = s.endedAt;
+  const sage = t.singers.find(x => x.name === 'Sage') || { songs:0, ms:0, harmony:0, harmonyMs:0 };
+  const rehearsal = {
+    'Rehearsal ID': s.id, 'Date': ymd(s.startedAt), 'Status': s.done ? 'Complete' : 'In progress',
+    'Start': hm(s.startedAt), 'End': ended ? hm(ended) : '', 'Total minutes': ended ? mins(t.total) : '',
+    'Leaders': s.leaders.join(', '), 'Rooms': s.rooms.join(', '), 'Songs assigned to me': a.assigned, 'My preparation': a.prep,
+    'Agenda communicated': a.agenda, 'Songs played': s.songs.length, 'Songs Sage led': sage.songs, 'Songs Sage sang harmony': sage.harmony,
+    'Sage lead (min)': mins(sage.ms), 'Sage harmony (min)': mins(sage.harmonyMs),
+    'Practice time (min)': mins(t.practice), 'Transition time (min)': ended ? mins(t.transition) : '', "How'd I do (average)": t.rating,
+    'Other waiting (min)': a.waiting
+  };
+  END_RATINGS.forEach(([k,l]) => rehearsal[l] = a[k]);
+  Object.assign(rehearsal, {
+    'Worked on goals': a.goalWork, 'Goal feedback received': a.goalFeedback, 'Applied goal feedback': a.goalApply,
+    'Feedback received': a.feedbackReceived, 'Progress acknowledged': a.progressAck, 'Unkind behavior': a.unkind,
+    'Feedback or incident': a.incident, 'Win / learned': a.win, 'Prepare or improve': a.improve,
+    'Homework communicated': a.homework, 'Know what to prepare': a.knowPrep
+  });
+  const songs = s.songs.map((x,i) => ({
+    'Song ID': x.id, 'Rehearsal ID': s.id, 'Date': ymd(s.startedAt), 'Order': i + 1, 'Song': songName(x),
+    'On setlist': x.song === NOT_LISTED ? 'No' : 'Yes', 'Vocals': x.vocals, 'Harmony': x.harmony, 'Start': hm(x.startedAt), 'End': hm(x.endedAt),
+    'Song time (min)': mins(length(x)), 'Transition before (min)': mins(transitionBefore(s,i)),
+    "How'd I do": x.rating, 'Note': x.note
+  }));
+  return { rehearsal, songs };
+}
+async function post(data) {
+  const lists = Object.fromEntries(Object.keys(DEFAULT_LISTS).map(k => [k, list(k)]));
+  const sent = { leaders:[...db.added.leaders], rooms:[...db.added.rooms] };
+  // text/plain keeps this a simple request, which Apps Script needs
+  const res = await fetch(db.sheet.url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({ passcode:db.sheet.pass, lists, added:sent, ...data }, (k,v) => v === undefined ? null : v) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || 'unknown error');
+  for (const k in sent) {
+    db.added[k] = db.added[k].filter(v => !sent[k].includes(v));
+    out.lists[k] = [...new Set([...out.lists[k], ...db.added[k]])];
+  }
+  db.lists = out.lists;
+  save();
+}
+let syncing = false, again = false;
+async function sync() {
+  if (!db.sheet.url) return;
+  if (syncing) { again = true; return; }
+  syncing = true;
+  await new Promise(r => setTimeout(r)); // let the tap that triggered this finish saving first
+  try {
+    for (const s of db.sessions) {
+      if (s.syncedRev === s.rev) continue;
+      const rev = s.rev;
+      await post(toRows(s));
+      s.syncedRev = rev; save();
+    }
+  } catch (e) { /* stays "Waiting to sync"; retried below */ }
+  syncing = false;
+  if (again) { again = false; sync(); }
+  if (page === 'home' || page === 'summary') render();
+}
+addEventListener('online', sync);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+setInterval(sync, 60000);
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+if (active()) page = 'session';
+render();
+sync();
+</script>
+</body>
+</html>

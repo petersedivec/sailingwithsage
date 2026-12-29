@@ -1,0 +1,10 @@
+{
+  "name": "2027-house-band-rehersals-bend",
+  "short_name": "Rehearsal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDF7FA",
+  "theme_color": "#FDF7FA",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
